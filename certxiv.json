@@ -5,6 +5,10 @@
       "timeout_seconds": 180
     },
     {
+      "run": "verify_crossings.py",
+      "timeout_seconds": 180
+    },
+    {
       "run": "verify_order.py",
       "timeout_seconds": 180
     },
@@ -14,6 +18,10 @@
     },
     {
       "run": "verify_optimum.py",
+      "timeout_seconds": 180
+    },
+    {
+      "run": "verify_parameters.py",
       "timeout_seconds": 180
     }
   ]

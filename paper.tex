@@ -78,7 +78,7 @@
 \vspace{11pt}
 {\large\bfseries Willy Nilsson\par}
 \vspace{3pt}
-{\small\color{quiet}Independent researcher \quad $\cdot$ \quad December 2026\par}
+{\small\color{quiet}Independent researcher \quad $\cdot$ \quad December 2026 \quad $\cdot$ \quad Version 2\par}
 \end{center}
 \vspace{1pt}
 \begin{abstract}
@@ -103,7 +103,7 @@ Write $p_{\rm M}(X)$ and $p_{\rm m}(X)$ for the suprema of the Markov and martin
 
 Two converse questions arise. The first asks only whether some nontrivial exponent exists. OpenAI \cite[Theorem 1.1]{OpenAI} proved that $p_{\rm M}(X)>1$ characterizes superreflexivity among real Banach spaces, answering a question of Naor \cite[Question 4]{Naor}. Equivalently, $p_{\rm M}(X)>1$ if and only if $p_{\rm m}(X)>1$.
 
-The second asks whether the \emph{same} exponent works. Pisier recorded the converse at a prescribed exponent as open \cite[\S9.3, remark after Theorem 9.10, p.~220]{PisierIHP}. If a space has Markov type $p$, must it admit an equivalent $p$-uniformly smooth norm? For the quadratic case see also \cite[abstract]{Ma}. We give a negative answer for each $1<p\le2$. Even the suprema of the two sets of exponents can differ.
+The second asks whether the \emph{same} exponent works. Pisier's Theorem~9.10 states the implication from power type $p$ smooth renormability to Markov type $p$. His next remark begins \textquotedblleft The converse to Theorem 9.10 remains an open problem\textquotedblright{} \cite[\S9.3, pp.~219--220]{PisierIHP}. The remark also raises the weaker question about superreflexivity. The distinction matters here. In the quadratic case Ma \cite[abstract]{Ma} explicitly leaves smooth renormability aside. We give a negative answer to the prescribed-exponent converse for each $1<p\le2$. Even the suprema of the two sets of exponents can differ.
 
 \begin{thm}\label{main}
 For every $1<p\le2$ and $\epsilon>0$ there is $r_0\in(1,p)$ such that for every $r\in(r_0,p)$ some separable real Banach space $X$ satisfies
@@ -143,12 +143,12 @@ Section~\ref{sec:norm} constructs the finite blocks and explains the separation 
 \item Section~\ref{sec:order} bounds the expected activity collected in prescribed bin order when each bin contributes at most $T/b$, where $T$ is the lifetime of the walk. Appendix~\ref{app:rate} gives a finite bound.
 \item Two observations of a common prefix control a central interval. Two ordered families of intervals account for what remains (Sections~\ref{sec:walk} and \ref{sec:combine}). The argument permits choosing the branch after observing the path.
 \end{enumerate}
-Section~\ref{sec:interp} then proves both main theorems and the sharp order in the quadratic case. Section~\ref{sec:dual} gives the dual and extension results. Appendix~\ref{app:sparse} determines the exact optimum for a restricted class of martingales on the finite blocks. The last section describes the scope of the accompanying computations.
+Section~\ref{sec:interp} then proves both main theorems and the sharp order in the quadratic case. Section~\ref{sec:dual} gives the dual and extension results. Appendix~\ref{app:sparse} determines the exact optimum for a restricted class of martingales on the finite blocks. Appendix~\ref{app:explicit} gives explicit parameters for Theorem~\ref{main}. The last section describes the scope of the accompanying computations.
 
 Throughout, $q=p/(p-1)$. Constants denoted by $C_p$ or implicit in $\lesssim_p$ depend only on $p$ and may change from line to line.
 
 \paragraph{Lower exponents.}
-We recall the truncation argument of Li \cite[Theorem 1 and Corollary 2]{LiMono} so that our use of monotonicity is explicit. Write $D_j$ for the distance traveled in $j$ steps and suppose that $K$ is admissible at exponent $p$. At a threshold $u>0$, replace a proposed move of length $d$ by holding if $(Kd)^p>u$. The modified walk has the same stationary law and is reversible. Couple the walks until the first rejection. On paths without rejection the truncated endpoint cost is bounded in expectation by the full $p$-cost of the modified walk. Charge $u$ on every path with a rejection. By stationarity and a union bound,
+Li \cite[Theorem 1 and Corollary 2]{LiMono} proves a comparison for nondecreasing concave functions of cost vanishing at zero and, in particular, $M_s\le M_p$ for $1\le s<p<\infty$ in the fixed-time normalization. We recall the truncation argument, which will also give the moment comparison below one. Write $D_j$ for the distance traveled in $j$ steps and suppose that $K$ is admissible at exponent $p$. At a threshold $u>0$, replace a proposed move of length $d$ by holding if $(Kd)^p>u$. The modified walk has the same stationary law and is reversible. Couple the walks until the first rejection. On paths without rejection the truncated endpoint cost is bounded in expectation by the full $p$-cost of the modified walk. Charge $u$ on every path with a rejection. By stationarity and a union bound,
 \[
  \EE\min(D_n^p,u)
  \le n\EE\big[(KD_1)^p\ind{(KD_1)^p\le u}\big]
@@ -302,7 +302,11 @@ For all sufficiently large $b$ depending only on $p$, the choice $C=b^6$ has the
 \end{prop}
 
 \begin{proof}[Proof of Proposition~\ref{stab} assuming Proposition~\ref{prop:rec}]
-Fix one such $b$. On singleton subtrees use $w_P=C R_P^p$, valid by the scalar estimate. Define all other costs by \eqref{rec}, working upwards. Take $0<\sigma<1/q$ with $b^{p\sigma}/2<1$. Summing pointwise, each child is charged only by its unique parent, so
+Fix one such $b$. On singleton subtrees use $w_P=C R_P^p$, valid by the scalar estimate. Define all other costs by \eqref{rec}, working upwards. Take $0<\sigma<1/q$ with $b^{p\sigma}/2<1$. For example, take
+\[
+        \sigma=\frac12\min\left\{\frac1q,\frac1{p\log_2 b}\right\}.
+\]
+Summing pointwise, each child is charged only by its unique parent, so
 \[
    \sum_P d_P^{p\sigma}w_P(x)
      \le C B_d(x)^p+\frac{b^{p\sigma}}{2}
@@ -340,7 +344,7 @@ Let $w$ be an input cost for $R$. Write $V^p=\sum_{\text{jumps }e}w(g_e)$. Then 
 \end{equation}
 \end{lem}
 
-We include the proof because the costs need not be powers of the seminorm being tested. We use a first-crossing argument related to \cite{Quantile}. All path probabilities below, written $\Pi\{\cdot\}$, are masses under the possibly unnormalized killed path measure. Denote its total mass by $\Pi(1)$.
+We include the proof because the costs need not be powers of the seminorm being tested. In the earlier project manuscript \cite[\S\S2--3]{Quantile} a fixed-probability endpoint test leads to a maximal estimate by cutting at two first crossings and penalizing the intervening jumps. Here we need that mechanism with arbitrary input costs and with two different moments. All path probabilities below, written $\Pi\{\cdot\}$, are masses under the possibly unnormalized killed path measure. Denote its total mass by $\Pi(1)$.
 
 \begin{proof}
 Write $\Delta=\Delta_R(g)$, $D=\sum_{ij}c_{ij}w(g_{ij})$. Stop at the first displacement at least $2t$ from the initial zero, for $t>0$. Let $\mu_i$ be the mass of paths that cross before death with crossing state $i$, and put $h_i=\mu_i/m_i$. Then
@@ -442,7 +446,7 @@ There is a useful scale for comparison. Let $U_n$ be the supremum of the expecta
 \]
 The upper bound follows from Appendix~\ref{app:rate}. For the lower bound we transfer the example of Pemantle and Peres \cite[Theorem 2.1 and Section 4]{PP}. On a cycle of size $N$, start uniformly and take independent steps $\pm 2^I$ with independent fair signs and independent exponents $I$ uniform on $\{1,\ldots,D\}$. This chain is reversible. Label the states $0,\ldots,N-1$. The chance of wrapping within $n$ steps is at most $2n2^D/N$, and the chance of a repeated exponent is at most $\binom{n}{2}/D$. When neither happens, the largest step in absolute value in any consecutive interval determines the sign of its sum. Conditional only on distinct exponents, their ranks are a uniform permutation independent of the signs. The wrapping probability tends to zero as $N\to\infty$ for fixed $D,n$. Letting $D\to\infty$ next, the order therefore converges in law to the ultra-fat-tailed walk order in \cite{PP}. This gives the lower bound. We do not know the order of $U_n$.
 
-The uniform strict-subsequence problem differs from the asymptotics of weakly increasing subsequences and Young diagrams for Markov words on a fixed alphabet, studied for example in \cite{HL,HK}.
+For Markov random words, \cite{HL,HK} study weakly increasing subsequences and limiting Young diagrams. In particular \cite[abstract]{HK} investigates Gaussian matrix representations of the limiting Brownian functionals and gives a three-letter obstruction. Here we allow the finite chain and the labels to vary with $n$, and require strict increase.
 \end{rem}
 
 \subsection{Ordered occupation of a killed walk}
@@ -1020,7 +1024,35 @@ Grouping martingale differences into consecutive blocks shows $\mt_{2,mn}\le\mt_
 
 \section{Dual inequalities and extension}\label{sec:dual}
 
-There are consequences for the convexity of the dual and for extending maps. We use \emph{linear} Markov cotype in the resolvent form of \cite[\S7]{MN}. We specify its normalization below. Write $e_\alpha(M,Y)$ for the least uniform factor in extending $\alpha$-H\"older maps from arbitrary subsets of a metric space $M$ to all of $M$, with values in $Y$. The seminorm used is $\sup_{x\ne y}\n{f(x)-f(y)}/d(x,y)^\alpha$.
+For a finite stochastic matrix $P$ reversible with respect to $\pi$, work on the support of $\pi$. For data $x,y$ in a Banach space, $s>0$ and a nonnegative matrix $A$, put
+\[
+ \calE_s(A,x)=\sum_{ij}\pi_i A_{ij}\n{x_i-x_j}^{s},
+ \qquad D_s(x,y)=\sum_i\pi_i\n{x_i-y_i}^{s}.
+\]
+We use the following two conventions from Mendel and Naor \cite[Definition 1.2 and \S7, (127)]{MN}.
+
+\paragraph{Linear Markov cotype.}
+Write $u=1+t$ for real $t\ge0$. Define
+\[
+ B_u(P)=\frac{1}{u}\sum_{k\ge1}\left(1-\frac1u\right)^kP^k,
+ \qquad
+ G_u(P)=\frac{I}{u}+B_u(P)=\big(I+t(I-P)\big)^{-1}.
+\]
+Thus $G_u(P)$ is the kernel at a geometric time of mean $t$ starting at zero. The two matrices agree off the diagonal, so $\calE_s(G_u(P),x)=\calE_s(B_u(P),x)$. With the prescribed choice $y=G_u(P)x$, linear Markov cotype $s$ with constant $N$ requires
+\[
+       D_s(x,y)+t\calE_s(P,y)\le N^s\calE_s(B_u(P),x).
+\]
+The definition following (127) in \cite{MN} tests symmetric stochastic matrices reversible with respect to $\pi$. We prove the inequality for every reversible $P$, and our lower bound uses symmetric matrices. In fact \eqref{dualineq} gives coefficient two on $D_s$ at the conjugate exponent.
+
+\paragraph{Metric Markov cotype.}
+For each integer $t\ge1$, each reversible $P$ and all $x$, there must exist auxiliary points $y$ with
+\[
+        D_s(x,y)+t\calE_s(P,y)
+           \le N^s\calE_s\left(\frac1t\sum_{k=1}^tP^k,x\right).
+\]
+This condition only uses distances. The auxiliary points are free, and the time average runs from one to $t$.
+
+Write $e_\alpha(M,Y)$ for the least uniform factor in extending $\alpha$-H\"older maps from arbitrary subsets of a metric space $M$ to all of $M$, with values in $Y$. The seminorm used is $\sup_{x\ne y}\n{f(x)-f(y)}/d(x,y)^\alpha$.
 
 \begin{cor}\label{cor:extension}
 For the spaces $X$ constructed in Theorem~\ref{main} with critical exponents $r<p$ and $q=p/(p-1)$, the dual $X^*$ has exactly the exponents $[q,\infty)$ for both linear and metric Markov cotype. Yet the infimum of the exponents of martingale cotype of $X^*$ is $r/(r-1)>q$. This is also its infimum of Markov convexity exponents, taken over exponents at least two. Moreover
@@ -1033,7 +1065,13 @@ In particular for each $\epsilon>0$ one may choose the example at $p=2$ with Lip
 
 There is an important distinction between linear and metric Markov cotype. Already the theorem of OpenAI \cite{OpenCotype} on $\ell_1$ shows that metric Markov cotype two need not imply superreflexivity. Here both cotype estimates hold on superreflexive spaces with a strict difference of critical exponents from martingale cotype.
 
-We give details to specify the estimates used. The argument belongs to Ball's Markov type and cotype method \cite{Ball}. Ma \cite[Theorems 1 and 2]{Ma} gives the sharp quadratic type--cotype dual and extension estimates in the geometric-time normalization. The cotype inequality in \cite[eq.~(1)]{Ma} has only the edge term. See also Li \cite[\S1.1]{Li}. We give the path argument for the conjugate exponents used here and make no novelty claim for the general extension bound.
+\paragraph{Comparison with the quadratic literature.}
+The argument belongs to Ball's Markov type and cotype method \cite{Ball}. For $s=2$, Ma \cite[eq.~(1), Theorems 1 and 2]{Ma} uses $t>0$, $C_t=G_{1+t}(P)$ and the least constants $M_2^{\mathrm A},N_2^{\mathrm{lin}}$ in
+\[
+ \calE_2(C_t,x)\le (M_2^{\mathrm A})^2t\calE_2(P,x),
+ \qquad t\calE_2(P,C_t y)\le (N_2^{\mathrm{lin}})^2\calE_2(C_t,y).
+\]
+The second test has only the edge term. Ma obtains $N_2^{\mathrm{lin}}(Y^*)\le M_2^{\mathrm A}(Y)$, $N_2^{\mathrm{lin}}(Y)\le M_2^{\mathrm A}(Y^*)$ and $e_1(M,Y)\le M_2^{\mathrm A}(M)N_2^{\mathrm{lin}}(Y)$ for nonzero reflexive or dual Banach targets when the factors are finite. Geometric averaging gives $M_2^{\mathrm A}\le M_2$. Li \cite[\S1.1 and Theorems 1--2]{Li} explains how these results and Ajiev's smoothness estimate give the sharp universal coefficient one in nonlinear Maurey extension, and gives a fixed-time proof for metric sources. We include the path argument for conjugate exponents and make no novelty claim for the general extension bound.
 
 For a metric space $M$ use \eqref{MT} with its distance to define $M_p(M)$. We first show that for $0<\alpha\le p-1$ and any real Banach space $Y$, assuming both constants on the right are finite and the spaces are nontrivial,
 \begin{equation}\label{generalext}
@@ -1108,7 +1146,11 @@ Here is the standard duality argument in our convention. It suffices to work on 
 Apply type and $\|\Delta_i h_i\|_s\le2\|h_i\|_s$. Taking the suprema proves both inequalities. Thus \eqref{growth} also determines the dual finite-length constants up to factors depending only on $p$ for every $s'\ge q$. In particular the slow divergence at a missing endpoint passes to the dual.
 
 \begin{proof}[Proof of Corollary~\ref{cor:extension}]
-Apply \eqref{dualineq} with $Y=X$, and \eqref{generalext} with $M=Y=X$. For every $s\ge q$, repeat the cotype argument at conjugate exponent $s/(s-1)\le p$ using monotonicity of Markov type. This gives linear Markov cotype $s$ with constant at most $M_p(X)$ and metric Markov cotype $s$ with constant at most $C_s M_p(X)$. Finite-length duality gives the martingale cotype threshold. By Pisier's renorming theorem \cite{Pisier} (see also \cite[Corollaries 4.7 and 4.22]{PisierIHP}) and Mendel and Naor \cite[Theorem 1.3]{Convex}, martingale cotype and Markov convexity at an exponent at least two both characterize the corresponding power type uniformly convex renormability. For both, attainment at $r/(r-1)$ is equivalent to attainment of martingale type $r$ in $X$.
+Apply \eqref{dualineq} with $Y=X$, and \eqref{generalext} with $M=Y=X$. For the Lipschitz assertion at $p=2$, use Theorem~\ref{main} with tolerance $\sqrt{1+\epsilon}-1$. Then
+\[
+        e_1(X,X^*)\le M_2(X)^2\le(\sqrt{1+\epsilon})^2=1+\epsilon .
+\]
+For every $s\ge q$, repeat the cotype argument at conjugate exponent $s/(s-1)\le p$ using monotonicity of Markov type. This gives linear Markov cotype $s$ with constant at most $M_p(X)$ and metric Markov cotype $s$ with constant at most $C_s M_p(X)$. Finite-length duality gives the martingale cotype threshold. By Pisier's renorming theorem \cite{Pisier} (see also \cite[Corollaries 4.7 and 4.22]{PisierIHP}) and Mendel and Naor \cite[Theorem 1.3]{Convex}, martingale cotype and Markov convexity at an exponent at least two both characterize the corresponding power type uniformly convex renormability. For both, attainment at $r/(r-1)$ is equivalent to attainment of martingale type $r$ in $X$.
 
 To check the lower bounds, selecting a unit vector and a norming functional per block gives a contractively complemented isometric $\ell_p$ in $X$ and, dually, such an $\ell_q$ in $X^*$. Hence a metric Markov cotype estimate on $X^*$ holds in $\ell_q^m$ by projecting the auxiliary points. Fix $0<s<q$. For the sign cube of dimension $m$ with uniform coordinate flips and vertex labels $x_\varepsilon=\varepsilon$ in $\ell_q^m$, such an estimate with constant $N$ would give auxiliary points $y_\varepsilon$ with
 \[
@@ -1361,17 +1403,228 @@ The larger eigenvalue has a positive eigenvector and gives the stated value.
 \paragraph{Why the restrictions matter.}
 For $1<p<2$ let $D_1$ be a fair sign on one coordinate and let $D_2$ be its product with an independent variable equal to $-2$ with probability $\delta$ and $2\delta/(1-\delta)$ otherwise. These are martingale differences. In units of the singleton norm to power $p$, the output moment is $1+2p\delta+o(\delta)$ and the sum of input moments is $1+2^p\delta+o(\delta)$. Since $2p>2^p$, small fixed $\delta$ gives a ratio beating \eqref{eq:branchopt} as $\theta\downarrow0$.
 
+\clearpage
+\section{An explicit interval of admissible exponents}\label{app:explicit}
+
+The constants in Theorem~\ref{main} can be specified without a search over finite trees. Put
+\[
+  m=\left\lceil\frac{128}{p-1}\right\rceil,\qquad
+  L_p=2^{18+6m},\qquad \epsilon_*=\min(1,\epsilon).
+\]
+Both choices of martingale endpoint in Theorem~\ref{main} are available throughout
+\begin{equation}\label{explicitband}
+       0<\frac1r-\frac1p<
+         \frac{\log_2(1+\epsilon_*)}{2L_p(5+6L_p)}.
+\end{equation}
+This sufficient interval comes from two estimates, one for ordered occupation and one for contraction. We leave the optimal width open.
+
+\subsection{An explicit constant for ordered occupation}
+In Lemma~\ref{armrate} one may take $C=80$. Consequently, in
+Proposition~\ref{occup} one may take
+\begin{equation}\label{explicitoccup}
+     \omega_b=\frac{512}{\sqrt{\log_2 b}}
+           \qquad(\log_2 b\ge 2^{20}).
+\end{equation}
+First use the notation of Lemma~\ref{armrate}. The two error terms
+in \eqref{armenergy} can be taken to be $3e_t$ and $6e_t$, respectively.
+Indeed, translating $L$ and $P$ costs at most $t\epsilon$ each for
+the normalized tests, with coefficients $1,2$ for the first bound
+and $2,4$ for the second. The middle site costs $1/t$ in the first
+bound. In the second, adding $e_1/(2t)$ to the average of the two
+profiles increases its squared norm by at most
+$(1-1/t)/t+1/(4t^2)\le1/t$ before multiplication by four.
+
+For $S_t=\sum_{k\le K}\EE d_k$ we sharpen \eqref{armone} to
+\[
+ r_t\le \frac1{K+1}+4\sqrt{(2r_t+t\epsilon)S_t}
+                  +3\sqrt{2K w_t}+5Kt\epsilon .
+\]
+Indeed, estimate the mean of $\delta_k(Z),\delta_k(\bar Z)$ instead of
+the first term alone. Summed through $K$, its expectation is at least
+$r_t-t\epsilon/2-1/(K+1)$ by translation and the bound on $\lambda_{K+1}$.
+Passing to the chosen orientation costs at most half the absolute
+difference, hence at most $\sqrt{2K w_t}$ in the sum, by the squared
+distance bound $2w_t$ and the difference operator norm two.
+At the left endpoint the two positive parts from capping cost together
+at most $\sqrt{2K w_t}$. In fact $c_k(Y_0)$ dominates each conditional
+mean, the expected positive deviation from a mean is half the expected
+absolute deviation, and the sum of expected conditional variances of
+these $2K$ coordinates is at most $4w_t$. Apply Cauchy--Schwarz.
+The two capped terms themselves cost at most
+$2\sqrt{(2r_t+t\epsilon)S_t}$ by \eqref{cutchoose} and
+$\sum_k\EE c_k(Y_0)\le 2r_t+t\epsilon$. At the right endpoint repeat
+both bounds with a total translation error at most $4Kt\epsilon$,
+since the four terms per $k$ lie in $[0,1]$. As before, both
+orientations are included before averaging.
+
+For $h\ge1024$ let $l=\lfloor h/2\rfloor$ and sum over dyadic
+$2^l\le t<2^h$. Then $E=\sum_t e_t\le 2^{1-l}+2^{-h}\le 3\cdot2^{-h/3}\le h^{-2}$
+since $2^{2h}\epsilon\le1$ and $h^2 2^{-h/3}$ decreases in this range.
+Put $R=r_{2^l}+2E$. Telescoping gives
+\[
+  r_{2^h}\le r_t+3E/2,\qquad 2r_t+t\epsilon\le2R,\qquad
+  \sum_t S_t\le (2+3E)K\le 9K/4,\qquad
+  \sum_t w_t\le4r_{2^l}+6E\le4R .
+\]
+Averaging over at least $h/2$ scales and using Cauchy--Schwarz,
+each square-root term contributes at most $12\sqrt{KR/h}$. Thus
+\[
+ r_{2^h}\le\frac1{K+1}+24\sqrt{KR/h}+7KE .
+\]
+Take $K=\lfloor\sqrt h/32\rfloor$. For $h<1024$ the bound
+$r_{2^h}\le80/\sqrt h$ is trivial. Inductively $R\le121/\sqrt h$
+since $l\ge4h/9$. Hence
+$\sqrt h\,r_{2^h}\le32+24\sqrt{121/32}+1<80$.
+
+Finally set $L=\log_2 b\ge2^{20}$ and use the root construction
+\eqref{rooting}, with $n=\lfloor\sqrt b\rfloor$ and $\delta=b^{-1/8}$.
+There are at least $L/8$ dyadic scales in $(T/2,T/\delta]$, each
+allowing a root interval of length at least $T/2$, and at most
+$L/4+2$ scales in the full support $[T/4,T/(2\delta^2)]$. Therefore
+\[
+ LM/16\le Z\le(L/4+2)M,\qquad
+ \EE A/M\le (2+16/L)\rho+2n/b+2\delta .
+\]
+Indeed the count in the proof of \eqref{flagprob} gives
+$\rho Z\ge (L/8)\EE(A-(2n/b+2\delta)T)_+$. The joint shift error including the flags satisfies
+\[
+ \epsilon\le Z^{-1}\EE\sum_{K\le T/(2\delta^2)}2K/n
+       \le 32/(Ln\delta^2)\le 2^{-L/4}.
+\]
+For the last inequality use $n\ge\sqrt b/2$ and $64/L\le1$.
+Apply Lemma~\ref{armrate} to the unflagged observations, with $Y_i$ the scale and the state or cemetery symbol as in Appendix~\ref{app:rate}. We may now take $h=\lfloor L/8\rfloor\ge L/9$, so
+$2^{2h}\epsilon\le1$. Counting flags as above gives
+\[
+ \rho\le 2^h\epsilon+\frac{2^h}{2^h-1}\frac{80}{\sqrt h}
+       \le 2^{-L/8}+\frac{101}{100}\frac{240}{\sqrt L}.
+\]
+Since $2+16/L\le201/100$ and $2n/b+2\delta\le4\cdot2^{-L/8}
+\le4/\sqrt L$, substitution and passage to the supremum give
+\eqref{explicitoccup}.
+
+\subsection{An explicit choice of the number of bins}\label{app:explicit-cost}
+
+Suppose the coefficient in \eqref{occupb} satisfies
+$\omega_b\le C_0/\sqrt{\log_2 b}$ for $\log_2 b\ge 2^{20}$, where $C_0\ge1$.
+For $1<p\le2$ put
+\[
+ m=\left\lceil\frac{128}{p-1}\right\rceil,\qquad
+ L=\log_2 b\ge C_0^2\,2^{6m}.
+\]
+Then every such integer $b$ works in Proposition~\ref{prop:rec} with $C=b^6$.
+We use base-two logarithms below.
+
+\paragraph{Maximal and interval estimates.}
+In Lemma~\ref{raw}, $\delta^{-1}=4e\,8^{2p}<2^{16}$ and
+$A^p=(1+\delta^{-1})/\delta<2^{33}$.
+Each term in the estimate for \eqref{tail} is at most $\delta\Pi(1)$.
+The middle weight costs at most $e$ in undoing the tilt, so integration
+gives the coefficient $(16A)^r/(1-2e\delta\,8^r)\le2(16A)^r$
+in \eqref{supbound}. This is at most $2^{42}$ for $r=p$ and $2^{83}$ for $r=2p$.
+
+For \eqref{heavy} the diagonal costs $R_g$. The pair estimate after marking
+the earlier jump uses
+\[
+ \sum_{K<w(g_e)/h^p} 2p h^{-1}K^{1/q}
+ \le \frac{2p h^{-p}w(g_e)^{1/q}}{1-2^{-1/q}}
+ \le 8q h^{-p} w(g_e)^{1/q},
+\]
+since $1-2^{-x}\ge x/2$ on $[0,1]$. Thus the left side of \eqref{heavy}
+is at most $H=R_g+8q h^{-p}R_g^{1/p}D^{1/q}$ by H\"older.
+
+The left side of \eqref{windows} is at most
+$2^{92}(\alpha\log_2(2\beta/\alpha)+h^p)D$.
+Indeed, \eqref{cutbound} costs $e^2$, the piece estimate costs $2^{83}$,
+the pair kernel has row sum at most $1+2/(1-e^{-1})<5$, and splitting
+$N^2\le2B^2+2(N-B)^2$ costs two. The stopped isometry has constant one.
+In the dyadic compensator sum, the ranges $K<v/\beta$,
+$v/\beta\le K\le v/\alpha$ and $K>v/\alpha$ cost at most
+$\alpha\sum_{j\ge0}e^{-2^j}\le\alpha$,
+$\alpha(1+\log_2(\beta/\alpha))$ and $2\alpha$, respectively.
+Together these are at most $4\alpha\log_2(2\beta/\alpha)$.
+The squared jumps cost at most $2h^pD$ before the preceding factors,
+by $\sum_{K\ge u}1/K\le2/u$. Thus $e^2\,2^{83}\cdot5\cdot2\cdot4<2^{92}$ suffices.
+
+In \eqref{pinning} the scalar cost is one. The dyadic sum of
+$x e^{-x}$ for $x=t/K$ is at most $2+4=6$, using $x$ for $x\le1$
+and $2/x$ for $x>1$. The lifetime tilt and the two endpoint sums therefore
+give $e^2\cdot6^2R_g\le2^9R_g$.
+
+\paragraph{Combining the estimates.}
+Take $D\le1$, $R_g\le b^{-6}$ and use \eqref{clock} and \eqref{weighted},
+so $M,\Lambda(1)\le2$. Set $h^p=\eta=b^{-3/2}$ and $\zeta=2^{-m}$.
+In the decomposition of Section~\ref{sec:combine} we have the following
+bounds on the $p$th moments of the individual terms. Each of the two
+families in \eqref{twofamilies} contributes separately.
+\[
+\begin{array}{lcl}
+\text{Contribution} & \text{Count} & \text{Bound per term}\\ \hline
+\text{Partial bins} & 2 & b^{1-p}\\
+\text{Truncation and restorations} & 3 & H\\
+\text{Tails, summed by side} & 2 & [2^{93}b(4\eta\log_2(1/\eta)+h^p)]^{1/2}\\
+\text{All centers} & 1 & 2^9 b^p\eta^{-2}R_g\\
+\text{Class (i), restored} & 2 & 2^{42}(2\zeta)^{p-1}\\
+\text{Class (ii)} & 2 & [2^{93}(\omega_b/\zeta)(1/\zeta+b h^p)]^{1/2}\\
+\text{Class (iii)} & 2 & [2^{93}(\zeta\log_2(2/\zeta^2)+b h^p)]^{1/2}
+\end{array}
+\]
+Here \eqref{price} bounds the partial bins. Each truncation or restoration
+counts a jump at most once. For the tails use \eqref{windows} at $(4\eta,2)$
+and Cauchy--Schwarz on the product of counting measure and $\Lambda$, of mass at most $2b$.
+For the centers multiply \eqref{pinning} by the density factor $\eta^{-2}$
+and use $b^{p-1}$ times the sum over $b$ bins. In (i), apply H\"older on
+at most $2\zeta b$ bins, then \eqref{supbound} summed over all children.
+In \eqref{set} the squared first factor is
+at most $2\omega_b/\zeta$ in (ii) by \eqref{occupb}, and at most two in (iii).
+The squared second factor uses $b$ times \eqref{windows} with
+$\beta=1/(\zeta b)$ and $\alpha=\beta,\zeta/b$, respectively.
+
+Every entry in the last column is at most $2^{-12}$.
+Indeed $L\ge 2^{6m}\ge m$, $q\le m$, $(p-1)m\ge128$ and
+$\omega_b\le2^{-3m}$.
+We have $H\le(1+8m)2^{-3L/2}$, the tail bound squared is
+$2^{93}(1+6L)2^{-L/2}$, and the centers cost at most $2^{9-L}$.
+Use $1+8L\le2^{L/4}$ for $L\ge512$.
+Class (i) costs at most $2^{43-128}$. The squared bound for (ii) is
+at most $2^{94-m}$. For (iii), $(1+2m)2^{-m}\le257\cdot2^{-128}<2^{-119}$
+since $m\ge128$, and $b h^p=2^{-L/2}\le2^{-119}$, so the squared
+bound is at most $2^{-25}$.
+H\"older over the $14$ terms now gives $\EE R_P(Ug)^p\le14^p 2^{-12}<1/2$.
+For $D=1$ and $R_g>b^{-6}$ use \eqref{base} to get $b^6 R_g$.
+Rescaling the masses for $D>0$ and using \eqref{base} for $D=0$
+proves \eqref{rec}. In Proposition~\ref{stab} one may now take
+$\sigma=1/(2pL)<1/q$ and $K_p^p=32b^6$, since $b^{p\sigma}/2=2^{-1/2}$.
+
+\subsection{From contraction to the interval}
+
+Use \eqref{explicitoccup} and set $b=2^{L_p}$. This is the number of bins at a subdivision. The underlying tree remains binary. The preceding calculation applies with $C_0=512$. Take
+\[
+  \sigma=\frac1{2p L_p},\qquad
+  K_p=(32b^6)^{1/p},\qquad
+  \theta_0=\frac{p\log_2(1+\epsilon_*)}{5+6L_p}.
+\]
+Then $0<\theta_0<1$, $K_p^{\theta_0}=1+\epsilon_*$ and the upper bound in \eqref{explicitband} equals $\sigma\theta_0$. Since $\sigma<1/q$, all the indicated $r$ exceed one. Section~\ref{sec:interp} gives both choices of endpoint for each $r$ in this interval. At equality with the right endpoint of \eqref{explicitband}, the common choice $\theta=\theta_0$ in \eqref{concat} still gives the attained case by \eqref{growth}.
+
+At $p=2$ we have $L_2=2^{786}$, $b=2^{L_2}$ and $\sigma=2^{-788}$. For $0<\epsilon\le1$, concavity gives $\log_2(1+\epsilon)\ge\epsilon$ and $2L_2(5+6L_2)<16L_2^2$. The example at $\theta_0$ therefore satisfies
+\[
+       M_2(X)\le1+\epsilon,\qquad
+       \frac1{p_{\rm m}(X)}-\frac12>2^{-1576}\epsilon.
+\]
+
+\clearpage
 \section*{Proof coverage and reproducibility}
 The theorems are proved in the text. No computer calculation is needed for them.
-The \href{https://github.com/WillyNilsson/MarkovTypeSeparation}{companion repository} contains four Python programs using only the standard library. Run each with Python~3.12 and assertions enabled. They provide reproducible finite tests of the formulas and conventions. They do not check the estimates uniformly over walks, the limiting arguments, the renorming theorems or the claimed exponents.
+The \href{https://github.com/WillyNilsson/MarkovTypeSeparation}{companion repository} contains six Python programs using only the standard library. Run each with Python~3.12 and assertions enabled. They provide reproducible finite tests of the formulas and conventions. They do not check the estimates uniformly over walks, the limiting arguments, the renorming theorems or the claimed exponents.
 
 \begin{itemize}
 \item \texttt{verify.py} solves finite first-step equations by rational arithmetic on 36 reversible networks. It checks transformed path weights, marked jumps, cutting costs and time observations, as well as seven finite tree fillings. It also checks the two-state calculation following \eqref{dualineq}.
+\item \texttt{verify\_crossings.py} counts 6,142 complete lists on three networks. It checks \eqref{middle} against independently computed first-crossing masses, including 441 coincident cuts at states with zero original killing. Two rational systems also sum over all possible outer lengths on the same networks.
 \item \texttt{verify\_order.py} tests the deterministic subsequence inequalities of Appendix~\ref{app:rate} on all words of lengths three and five on four letters, seven on three letters and nine on two letters, 3,787 words in total.
 \item \texttt{verify\_rays.py} enumerates the defining ray tests. At $p=2$, $b=2$, $b^{2\sigma}=5/4$ and $\theta=1$, the squared ratios of the full signed branch for heights $1,2,4,8$ are respectively $1$, $18/13$, $244/129$ and $2952/1157$. The program also checks the support bounds and changes an internal sign as a negative control.
 \item \texttt{verify\_optimum.py} checks the optimization in Appendix~\ref{app:sparse} at $p=2$ by comparing a scalar recursion with an independent matrix test, including partially filled bins. It verifies the displayed interval for $\Lambda_4(3)$ and matches 798 rational trials over 54 parameter choices.
+\item \texttt{verify\_parameters.py} checks the numerical inequalities used for the constants in Appendix~\ref{app:explicit}. It works with bounds on the exponents and never constructs the large tree.
 \end{itemize}
-The small branching factors here test identities. The choice of branching factor in Proposition~\ref{stab} is a separate existence result.
+The examples with $b=2$ test identities at small heights. In particular they do not prove a uniform contraction in Proposition~\ref{prop:rec} at $b=2$. Appendix~\ref{app:explicit} supplies a sufficient value by a separate analytic estimate.
 
 \paragraph{Provenance.}
 An \href{https://github.com/WillyNilsson/ResearchReplay/blob/26930e922814860d5be1d6a94dd6f925f0f4c816/banach-geometry/embeddings/papers/separation.pdf}{earlier draft} appeared in the ResearchReplay repository. Willy Nilsson directed the research, selected the questions and authorized publication. OpenAI ChatGPT and Codex contributed substantially to the mathematical arguments, the manuscript, the computational checks and the critical review. The author takes responsibility for the article.
@@ -1396,7 +1649,7 @@ An \href{https://github.com/WillyNilsson/ResearchReplay/blob/26930e922814860d5be
 \bibitem{OpenCotype} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Metric-Markov-Cotype-Two-of-l1-October-5-2026/l1-markov-cotype.pdf}{\emph{Metric Markov Cotype Two of $\ell_1$}}, preprint, October 2026. \href{https://doi.org/10.83295/sqwg-s4mh}{doi:10.83295/sqwg-s4mh}.
 \bibitem{PP} R. Pemantle and Y. Peres, \emph{Non-universality for longest increasing subsequence of a random walk}, ALEA Lat. Am. J. Probab. Math. Stat. \textbf{14} (2017), 327--336. \href{https://doi.org/10.30757/ALEA.v14-18}{doi:10.30757/ALEA.v14-18}.
 \bibitem{Pisier} G. Pisier, \emph{Martingales with values in uniformly convex spaces}, Israel J. Math. \textbf{20} (1975), 326--350. \href{https://doi.org/10.1007/BF02760337}{doi:10.1007/BF02760337}.
-\bibitem{PisierIHP} G. Pisier, \href{https://webusers.imj-prg.fr/~gilles.pisier/ihp-pisier.pdf}{\emph{Martingales in Banach Spaces (in connection with Type and Cotype)}}, IHP course notes, February 9, 2011, \S\S4 and 9.3.
+\bibitem{PisierIHP} G. Pisier, \href{https://webusers.imj-prg.fr/~gilles.pisier/ihp-pisier.pdf\#page=224}{\emph{Martingales in Banach Spaces (in connection with Type and Cotype)}}, IHP course notes, February 9, 2011, \S\S4 and 9.3.
 \bibitem{Quantile} ResearchReplay, \href{https://github.com/WillyNilsson/ResearchReplay/blob/8d76e4eac8b63c9545c946353feebb0846ba41ca/banach-geometry/embeddings/papers/quantile.pdf}{\emph{A quantile criterion for maximal Markov type}}, AI-assisted research draft, December 2026.
 \end{thebibliography}
 \end{document}
