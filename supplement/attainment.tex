@@ -1,0 +1,165 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern,microtype,xcolor,titlesec}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{152F46}
+\definecolor{ink}{HTML}{142637}
+\definecolor{teal}{HTML}{006458}
+\definecolor{quiet}{HTML}{415F72}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdfauthor={Willy Nilsson},pdfdisplaydoctitle}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.25pt}
+\setlength{\emergencystretch}{1.45em}
+\setlength{\jot}{3pt}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.68em}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\newtheoremstyle{research}{7pt plus 2pt minus 2pt}{6pt}{\itshape}{}{\bfseries\color{navy}}{.}{.46em}{}
+\theoremstyle{research}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Proposition}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\mt}{\mathfrak t}
+\newcommand{\pmart}{p_{\rm m}}
+\newcommand{\pmark}{p_{\rm M}}
+\newcommand{\cls}{\mathcal C}
+\hypersetup{pdftitle={Attainment under a Markov type bound}}
+\begin{document}
+\color{ink}
+\begin{center}
+{\small\sffamily\bfseries\color{teal} BANACH SPACE GEOMETRY \qquad ADDENDUM TO PROPOSITION 13\par}
+\vspace{11pt}
+{\fontsize{21}{24}\selectfont\bfseries\color{navy}Attainment under a Markov type bound\par}
+\vspace{9pt}
+{\large\bfseries Willy Nilsson\par}
+\vspace{3pt}
+{\small\color{quiet}Independent researcher \quad $\cdot$ \quad 29 December 2026\par}
+\end{center}
+
+Proposition 13 of \cite{paper} estimates a supremum. The abstract refers
+to the largest possible gap. We justify attainment here. A countable
+$\ell_p$ sum preserves a common Markov type $p$ bound and contains every
+summand isometrically. One can in fact maximize all the finite martingale
+constants on the same separable space.
+
+\section{A simultaneous extremizer}
+
+Use the fixed-time convention of \cite[(1)--(2)]{paper}. Thus $M_p(X)$
+is the least $M$ for which
+\[
+  \EE\|f(Z_n)-f(Z_0)\|^p\le M^p n\EE\|f(Z_1)-f(Z_0)\|^p
+\]
+for all finite stationary reversible chains, $n\ge1$ and maps into $X$.
+For $1\le r\le 2$, let $\mt_{r,n}(X)$ be the least $A$ for which
+\[
+  \EE\Big\|\sum_{i=1}^n d_i\Big\|^r
+       \le A^r\sum_{i=1}^n\EE\|d_i\|^r
+\]
+for all $X$-valued martingale differences in $L^r$. Write $\pmark$
+and $\pmart$ for the suprema in $[1,2]$ of the exponents with finite
+Markov constant and uniformly bounded martingale constants, respectively.
+
+\begin{thm}
+Let $1<p\le2$, $1\le K<\infty$, and let $\cls$ consist of the
+nonzero real Banach spaces with $M_p(X)\le K$. There exists a separable
+$\ell_p$ sum $U$ of finite-dimensional spaces such that
+\[
+ M_p(U)=K,\qquad \pmark(U)=p,\qquad
+ \mt_{r,n}(U)=\sup_{X\in\cls}\mt_{r,n}(X)
+ \quad(1\le r\le2,\ n\ge1).
+\]
+In particular $\pmart(U)=\min_{X\in\cls}\pmart(X)$.
+\end{thm}
+
+\begin{proof}
+For each positive integer $d$, consider the norms on $\mathbb R^d$
+in $\cls$, restricted to the Euclidean unit sphere. Choose a countable
+dense subset in the uniform metric. This is possible since the ambient
+space of continuous functions on that sphere is separable. Take $U$
+to be the $\ell_p$ sum of the resulting spaces over all $d$, adjoining
+$\ell_p^d$ for each $d$. These last spaces have $M_p=1$ by the scalar
+estimate of \cite[Lemma~4]{paper} and summation over coordinates.
+Summing the Markov inequalities for the components of any map and using
+Tonelli gives $M_p(U)\le K$.
+
+Any finite-dimensional subspace $E$ of any $X\in\cls$ inherits the same
+bound. Since its norm has positive minimum on a Euclidean unit sphere,
+uniform approximation there gives linear embeddings into $U$ of
+distortion arbitrarily close to one.
+
+For clarity, the martingale tests reduce to finite-dimensional ones.
+Let $S_i=\sum_{j\le i}d_j$ and let $\mathcal F_i$ be the filtration.
+For a given $\delta>0$ approximate each $S_i$ in $L^r$ to within $\delta$
+by an $\mathcal F_i$-measurable simple function $s_i$. Take $s_0=0$ and
+$\mathcal G_i=\sigma(s_0,\dots,s_i)$. Then
+$T_i=\EE[S_n\mid\mathcal G_i]=\EE[S_i\mid\mathcal G_i]$ has finite
+range up to null sets, $T_0=0$, and $\|T_i-S_i\|_{L^r}\le2\delta$.
+The differences of $T$ are martingale differences taking values in one
+finite-dimensional subspace. Apply the estimate of $U$ through the
+embeddings just obtained, let the distortion tend to one and then let
+$\delta$ decrease to zero. This proves $\mt_{r,n}(X)\le\mt_{r,n}(U)$.
+Since $U\in\cls$, equality with the supremum follows. The inclusion
+of the sets of admissible martingale exponents gives the minimum.
+
+It remains to check the two Markov assertions. On $\{-1,1\}^d$
+start uniformly and flip a uniform coordinate at every step.
+For fixed $n$, the first $n$ choices are distinct with probability
+tending to one as $d\to\infty$. In $\ell_p^d$ the displacement on
+this event equals $2n^{1/p}$, with step length two. Hence no
+exponent $s>p$ is admissible on $U$, by taking $n$ arbitrarily large.
+The same walk in $\ell_1^d$ shows that $M_p(\ell_1^d)$ is unbounded
+in $d$. Fix a $d$ for which it exceeds $K$. Along the norms
+$(1-a)\|\cdot\|_p+a\|\cdot\|_1$, $0\le a\le1$, the Markov constant
+varies continuously. Indeed it is finite by comparison with $\ell_p^d$,
+and changes by at most the multiplicative distortion of the identity
+in either direction. Some norm on the path has constant $K$. It embeds
+into $U$ with arbitrarily small distortion loss, so $M_p(U)\ge K$.
+\end{proof}
+
+\section{Consequences and a uniformity detail}
+
+At $p=2$ and $K=1+\epsilon$ with $0<\epsilon<1$ the proposition gives
+\[
+ \sup_{X:\,M_2(X)\le1+\epsilon}
+ \left(\frac1{\pmart(X)}-\frac12\right)
+ =\frac1{\pmart(U)}-\frac12.
+\]
+Thus one may say maximum in Proposition 13. This does not give its
+exact numerical value, a maximizing finite martingale, or martingale
+type at the critical exponent. For any fixed $r$, if every member of
+$\cls$ has martingale type $r$, their constants are uniformly bounded
+by the one for $U$.
+
+We record two details of the estimates in \cite{paper}. In the proof of
+(39) write $G=G_r(n)\ge1$. Integrating the crossing bound following
+(40) gives
+\[
+ [2^{-r}-C_p(\alpha G)^p]\EE(M^*)^r\le\alpha^{-r}\EE V^r .
+\]
+Choose $0<c_p<1/2$ with $C_pc_p^p\le2^{-p-1}$ and set
+$\alpha=c_p/G$. For $1<r\le p$ the bracket is at least $2^{-p-1}$.
+After taking roots the multiplier is at most $2^{p+1}G/c_p$.
+At the end of Proposition 13 put $\gamma=\log_2\mt_{2,2}(X)$. The geometric series converges for each
+$1<r<(1/2+\gamma)^{-1}$. This yields
+$1/\pmart(X)-1/2\le\gamma$ by taking the supremum of admissible
+exponents (trivially also if $\gamma\ge1/2$). For equivalent norms
+with $M_2$ tending to one, the upper bound tends to zero and
+$\pmart$ is invariant under the change of norm.
+
+\smallskip
+\noindent\small\textbf{Scope.} This written supplement uses standard
+finite-dimensional approximation. It makes no priority claim. Willy
+Nilsson directed the research. OpenAI ChatGPT and Codex contributed to
+the argument, checking and writing. The replay of the finite programs
+in the cited article does not cover this supplement.
+
+\begin{thebibliography}{1}
+\bibitem{paper} W. Nilsson, \emph{Different critical exponents for Markov
+type and martingale type}, \href{https://certxiv.org/abs/certxiv:2612.00213v2}{certXiv:2612.00213v2}, 29 December 2026.
+\end{thebibliography}
+\end{document}

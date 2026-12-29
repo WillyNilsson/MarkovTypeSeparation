@@ -81,3 +81,11 @@ This edition was built with TeX Live 2026. A rebuild may have different PDF time
 The [earlier public draft](https://github.com/WillyNilsson/ResearchReplay/blob/26930e922814860d5be1d6a94dd6f925f0f4c816/banach-geometry/embeddings/papers/separation.pdf) and the [research notes](https://github.com/WillyNilsson/ResearchReplay/tree/1a49df7b61e5cb1547ee68a9116ca8ecd73f6e8c/research-notes/02-markov) document the development of this work.
 
 Willy Nilsson directed the project and takes responsibility for the article. OpenAI ChatGPT and Codex contributed substantially to the mathematics, writing, review and code. The published edition is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Addendum on the maximum in Proposition 13
+
+[Two-page supplement](supplement/attainment.pdf) · [TeX](supplement/attainment.tex) · [Published v2](https://certxiv.org/abs/certxiv:2612.00213v2)
+
+The proposition in the article bounds a supremum. The supplement proves that a single separable space attains it and simultaneously realizes the worst finite martingale constants at every length and exponent in the stated class. This leaves its exact numerical value open. It also supplies two details of the uniform estimates in the article.
+
+The supplement was written after the v2 review. It is a written argument and is outside the venue replay. The article, checks and replay manifest are unchanged. The author and AI disclosure above and the same CC BY 4.0 licence apply.
