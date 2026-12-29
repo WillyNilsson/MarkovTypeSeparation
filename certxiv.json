@@ -1,0 +1,20 @@
+{
+  "checks": [
+    {
+      "run": "verify.py",
+      "timeout_seconds": 180
+    },
+    {
+      "run": "verify_order.py",
+      "timeout_seconds": 180
+    },
+    {
+      "run": "verify_rays.py",
+      "timeout_seconds": 180
+    },
+    {
+      "run": "verify_optimum.py",
+      "timeout_seconds": 180
+    }
+  ]
+}

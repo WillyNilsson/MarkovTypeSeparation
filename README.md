@@ -1,0 +1,68 @@
+# Different critical exponents for Markov type and martingale type
+
+Willy Nilsson · December 2026
+
+[Read the paper](paper.pdf) · [LaTeX source](paper.tex) · [Bibliography](references.bib)
+
+A reversible random walk looks the same going backwards in time. A martingale can use each new random sign to choose its next move, provided that move has mean zero given the past. Can these two tests of a space's geometry give different answers about how fast displacement grows? **They can, even when the reversible-walk inequality is nearly optimal.**
+
+For each $1<p\le 2$ and $\epsilon>0$, the construction gives separable real Banach spaces with Markov type constant $M_p\le 1+\epsilon$ and a strictly smaller supremal martingale type exponent $r$. One may prescribe $r$ in a left neighborhood of $p$ and choose whether martingale type holds at $r$.
+
+This answers the prescribed-exponent converse recorded in [Pisier's 2011 IHP notes, p. 220](https://webusers.imj-prg.fr/~gilles.pisier/ihp-pisier.pdf#page=224). The [superreflexivity theorem](https://doi.org/10.83295/8u3k-23gp) concerns existence of some nontrivial exponent. That fact is consistent with the separation here.
+
+## Reading the proof
+
+| Question | Where to look |
+| --- | --- |
+| What is the precise separation? | Theorems 1 and 2, page 2 |
+| How can a martingale exploit a branch? | Section 2, Figure 1 and the sign construction |
+| What keeps the walk from doing the same thing? | Proposition 6, Lemma 7, Proposition 11 and the argument in Sections 5 and 6 |
+| What if the branch is chosen after seeing the walk? | Equations (26) and (28), the conditional calculation in Section 6.1 and Figure 2 |
+| How are the exponents and endpoints determined? | Equation (39) and Section 7.4 |
+| How close can the quadratic constant get to one? | Proposition 13, page 23 |
+| What happens under duality? | Corollary 14 and the sharp discrepancy coefficient after (49) |
+| What can be computed exactly? | Appendix B, Proposition 16 and equation (58) |
+
+At $p=2$ the largest reciprocal gap under the stated constant bound is of order $\epsilon$ as $\epsilon$ decreases to zero. The space may depend on $\epsilon$. The full region of possible exponent pairs and the sharp order in the subsequence problem in Section 4 remain open here. The exact optimization in Appendix B concerns single-coordinate increments under the stated hypotheses. General martingale constants are determined up to factors depending only on $p$.
+
+## Reproduce the checks
+
+Use Python 3.12 with the standard library. Run from the repository root with assertions enabled.
+
+~~~sh
+python3.12 -I -B verify.py
+python3.12 -I -B verify_order.py
+python3.12 -I -B verify_rays.py
+python3.12 -I -B verify_optimum.py
+~~~
+
+[The replay manifest](certxiv.json) lists all four programs. They need no network, writes or third-party packages. Each exits with an error on a failed assertion. The rational and integer checks have the following scope.
+
+| File | Expected results |
+| --- | --- |
+| [verify.py](verify.py) | First-step identities on 36 finite reversible networks, seven tree fillings and 64 two-state discrepancy checks, including tests where replacing 2 by 2.001 fails. |
+| [verify_order.py](verify_order.py) | Direct enumeration of disjoint strictly increasing subsequences and tests of the deterministic inequalities in Appendix A on 3,787 words, allowing ties. |
+| [verify_rays.py](verify_rays.py) | 338 aligned branches, 274 coordinate vectors, 25,930 signed arrays, 135 projection and quotient tests and 17 packing comparisons. The full squared branch ratios at heights 1, 2, 4 and 8 are $1,18/13,244/129,2952/1157$. |
+| [verify_optimum.py](verify_optimum.py) | 798 trials across 54 cases. Two implementations of the tree recursion agree with an independent test of positive definiteness by rational elimination. The partially filled example satisfies $3.27380<\Lambda_4(3)<3.27381$. |
+
+The mathematical proof is written in the paper. These finite checks cannot establish uniform estimates, limiting arguments, the full optimization theorem or the infinite-dimensional separation. There is no claim of Lean verification or independent human peer review.
+
+## Rebuild the article
+
+The source is self-contained, including both figures and the typeset references. Use a TeX Live installation with pdfLaTeX, Latin Modern, TikZ, the AMS packages, mathtools, geometry, microtype, titlesec, enumitem, caption, xcolor and hyperref. The separate BibTeX file is for reference checking.
+
+~~~sh
+mkdir -p build
+for pass in 1 2 3
+do
+  pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory=build paper.tex || exit 1
+done
+~~~
+
+The release was built with TeX Live 2026. A rebuild may have different PDF timestamps and internal identifiers.
+
+## Provenance
+
+The [earlier public draft](https://github.com/WillyNilsson/ResearchReplay/blob/26930e922814860d5be1d6a94dd6f925f0f4c816/banach-geometry/embeddings/papers/separation.pdf) and the [research notes](https://github.com/WillyNilsson/ResearchReplay/tree/1a49df7b61e5cb1547ee68a9116ca8ecd73f6e8c/research-notes/02-markov) document the development of this work.
+
+Willy Nilsson directed the project and takes responsibility for the article. OpenAI ChatGPT and Codex contributed substantially to the mathematics, writing, review and code. The article is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
